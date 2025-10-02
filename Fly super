@@ -1,0 +1,31 @@
+-- LocalScript en StarterPlayerScripts
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local flyEvent = ReplicatedStorage:WaitForChild("FlyEvent")
+
+-- Interfaz
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = player:WaitForChild("PlayerGui")
+
+local Button = Instance.new("TextButton")
+Button.Size = UDim2.new(0, 200, 0, 50)
+Button.Position = UDim2.new(0.5, -100, 0.8, 0)
+Button.Text = "✈️ Volar"
+Button.TextScaled = true
+Button.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+Button.Parent = ScreenGui
+
+-- Estado
+local flying = false
+
+Button.MouseButton1Click:Connect(function()
+	flying = not flying
+	if flying then
+		Button.Text = "🛑 Detener"
+	else
+		Button.Text = "✈️ Volar"
+	end
+	flyEvent:FireServer(flying)
+end)
